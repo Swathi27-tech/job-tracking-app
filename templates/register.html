@@ -1,0 +1,47 @@
+
+<style>
+    .reg_div1{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 5%;
+        border: 3px solid;
+        border-radius: 3%;
+        width: 30%;
+        height: 500px;
+        margin-left: 32%;
+        background-color: rgb(46, 79, 80);
+    }
+    .reg_div1:hover{
+        background-color: rgb(37, 60, 61);
+    }
+    body{
+        background-color: rgb(61, 61, 61);
+    }
+</style>
+
+    {% for message in messages %}
+    <p>{{message}}</p>
+    {% endfor %}
+
+
+    <div class="reg_div1">
+
+        
+
+    <form action="" method="post">
+         <h1 >Register Here..!</h1>
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username" required style="border-radius: 5%;"><br><br>
+        <input type="password" name="password" placeholder="Password" required style="border-radius: 5%;"><br><br>
+        <button type="submit" style="border-radius: 3%;">Register</button>
+
+        <h5>You Already Registered?? Then Please Login Here.</h5>
+        <a href="{% url 'login' %}" style="color: black;">Login</a>
+
+    </form>
+
+    </div>
+
+
+

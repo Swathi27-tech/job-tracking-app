@@ -1,0 +1,39 @@
+
+<style>
+    .add_div1{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30%;
+            margin-left: 30%;
+            border-radius: 20px;
+            padding: 5%;
+            background-color:rgb(53, 99, 100) ;
+            
+    }
+    .add_div1:hover{
+            background-color:rgb(44, 85, 87);
+    }
+    h2{
+        margin-top: 2%;
+    }
+    body{
+        background-color: rgb(61, 61, 61);
+    }
+    </style>
+
+    <body>
+    <h2 style="text-align: center; color: black;">Add Your Job Application Here..!</h2><br>
+
+    <div class="add_div1" style="border: 2px solid;">
+
+    <form action="{% url 'add_job' %}" method="post">
+        {% csrf_token %}
+        {{form.as_p}} 
+        <br>
+
+        <button type="submit" style="border-radius: 5%;">Save</button>
+    </form>
+
+     </div>
+</body>

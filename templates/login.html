@@ -1,0 +1,49 @@
+
+
+<style>
+    .login_div1{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 5%;
+        border: 2px solid;
+        width: 20%;
+        height: 70%;
+        border-radius: 5%;
+        margin-left: 38%;
+        background-color:rgb(19, 76, 78);
+      }
+      .login_div1:hover{
+        background-color: rgb(16, 65, 66);
+      }
+      body{
+        background-color: rgb(61, 61, 61);
+      }
+     
+
+</style>
+
+
+
+
+<div class="login_div1">
+
+ 
+
+<form method="post">
+    <h1 style="color: black">Login Here</h1>
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Username" required style="border-radius: 5%;"><br><br>
+    <input type="password" name="password" placeholder="password" required style="border-radius: 5%;"><br><br>
+    <button type="submit"style="border-radius: 5%;">Login</button>
+
+    {% if error %}
+    <p style="color: red;">{{error}}</p>
+    {% endif %}
+    
+
+    <h4 style="color: black">Don't Have An Account?</h4>
+    <a href="{% url 'register' %}" style="color: black">Register Now</a>
+</form>
+
+</div>
